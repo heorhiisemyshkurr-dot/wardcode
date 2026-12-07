@@ -1,0 +1,33 @@
+[package]
+name = "wardcode-cli"
+description = "WardCode command-line interface."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "wardcode_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "wardcode"
+path = "src/main.rs"
+
+[dependencies]
+wardcode-store = { path = "../wardcode-store" }
+wardcode-llm = { path = "../wardcode-llm" }
+wardcode-core = { path = "../wardcode-core" }
+wardcode-sandbox = { path = "../wardcode-sandbox" }
+wardcode-git = { path = "../wardcode-git" }
+wardcode-mcp = { path = "../wardcode-mcp" }
+tokio = { workspace = true }
+clap = { workspace = true }
+anyhow = { workspace = true }
+rpassword = { workspace = true }
+crossterm = { workspace = true }
+dirs = { workspace = true }
+arboard = "3.7.0"
+png = "0.18.1"
+
+[dev-dependencies]
+tempfile = { workspace = true }

@@ -1,0 +1,16 @@
+[package]
+name = "wardcode-llm"
+description = "WardCode model system (OpenCode-style catalog and provider adapters)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+reqwest = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true }
+wiremock = { workspace = true }

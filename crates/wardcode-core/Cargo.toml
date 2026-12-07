@@ -1,0 +1,20 @@
+[package]
+name = "wardcode-core"
+description = "WardCode core: orchestrator, agents, shared chat, limits, acceptance rules."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+wardcode-llm = { path = "../wardcode-llm" }
+wardcode-sandbox = { path = "../wardcode-sandbox" }
+wardcode-store = { path = "../wardcode-store" }
+wardcode-git = { path = "../wardcode-git" }
+wardcode-mcp = { path = "../wardcode-mcp" }
+tokio = { workspace = true }
+serde_json = { workspace = true }
+serde = { workspace = true }
+reqwest = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

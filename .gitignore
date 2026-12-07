@@ -1,0 +1,27 @@
+# Rust
+/target/
+/target-dev*/
+
+# Node / frontend
+node_modules/
+dist/
+
+# Secrets — never commit
+.env
+.env.*
+
+# Local databases (may contain API keys)
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+/target-install/
+
+# Logs from local checks
+*.log

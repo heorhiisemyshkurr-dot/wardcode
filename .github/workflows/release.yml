@@ -1,0 +1,42 @@
+# Builds the wardcode binary for Windows, Linux and macOS and attaches it to a GitHub
+# release. Runs only when a version tag (v0.1.0, …) is pushed: pushing code does nothing.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      # A platform that fails must not cancel the others: Windows is the tested
+      # one, and its build has to reach the release even if Linux or macOS trips.
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            file: wardcode.exe
+            asset: wardcode-windows-x86_64.exe
+          - os: ubuntu-latest
+            file: wardcode
+            asset: wardcode-linux-x86_64
+          - os: macos-latest
+            file: wardcode
+            asset: wardcode-macos-arm64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Test (without Docker)
+        run: cargo test --workspace
+      - name: Build
+        run: cargo build --release -p wardcode-cli
+      - name: Name the file
+        shell: bash
+        run: cp "target/release/${{ matrix.file }}" "${{ matrix.asset }}"
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ matrix.asset }}

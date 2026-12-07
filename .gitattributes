@@ -1,0 +1,6 @@
+# Database migrations are checksummed by sqlx: their bytes must never change, so
+# Git must not turn their line endings into CRLF on Windows checkouts.
+*.sql text eol=lf
+
+# The install script runs on Linux and macOS: CRLF would break it.
+install.sh text eol=lf
