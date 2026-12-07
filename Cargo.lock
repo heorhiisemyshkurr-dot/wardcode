@@ -2674,7 +2674,7 @@ dependencies = [
 
 [[package]]
 name = "wardcode-cli"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "arboard",
@@ -2695,7 +2695,7 @@ dependencies = [
 
 [[package]]
 name = "wardcode-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "reqwest",
  "serde",
@@ -2711,11 +2711,11 @@ dependencies = [
 
 [[package]]
 name = "wardcode-desktop"
-version = "0.1.0"
+version = "0.1.1"
 
 [[package]]
 name = "wardcode-git"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "tempfile",
  "thiserror",
@@ -2724,7 +2724,7 @@ dependencies = [
 
 [[package]]
 name = "wardcode-llm"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "reqwest",
  "serde",
@@ -2736,7 +2736,7 @@ dependencies = [
 
 [[package]]
 name = "wardcode-mcp"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "rmcp",
  "serde_json",
@@ -2749,7 +2749,7 @@ dependencies = [
 
 [[package]]
 name = "wardcode-sandbox"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "dirs",
  "tempfile",
@@ -2759,7 +2759,7 @@ dependencies = [
 
 [[package]]
 name = "wardcode-store"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "dirs",
  "serde_json",
