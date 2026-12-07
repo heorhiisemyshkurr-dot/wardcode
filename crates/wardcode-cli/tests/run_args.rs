@@ -45,14 +45,27 @@ fn project_folder_is_the_current_one() {
 }
 
 #[test]
-fn home_and_drive_root_get_a_new_project_folder() {
+fn the_home_folder_gets_a_new_project_folder() {
     use wardcode_cli::run::project_dir;
     use std::path::Path;
     let home = Path::new(r"C:\Users\me");
     let d = project_dir(home, Some(home), "Hello world in Python", |_| false);
     assert_eq!(d, home.join("wardcode-projects").join("hello-world-in-python-1"));
+}
+
+// A root has no parent, which is what needs_own_folder reads. But which string is a root
+// depends on the system running the test, not on the system the path was written for: to
+// Linux, `C:\` is an ordinary relative name and it has a parent. So each system checks its
+// own root and the behaviour stays covered on both.
+#[test]
+fn a_root_gets_a_new_project_folder() {
+    use wardcode_cli::run::project_dir;
+    use std::path::Path;
+    let home = Path::new(if cfg!(windows) { r"C:\Users\me" } else { "/home/me" });
+    let root = Path::new(if cfg!(windows) { r"C:\" } else { "/" });
+    assert!(root.parent().is_none(), "{root:?} has to be a root on this system");
     let taken = home.join("wardcode-projects").join("hello-world-in-python-1");
-    let d = project_dir(Path::new(r"C:\"), Some(home), "Hello world in Python", |p| p == taken);
+    let d = project_dir(root, Some(home), "Hello world in Python", |p| p == taken);
     assert_eq!(d, home.join("wardcode-projects").join("hello-world-in-python-2"));
 }
 
